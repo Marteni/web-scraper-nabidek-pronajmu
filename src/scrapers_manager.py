@@ -2,7 +2,7 @@ import logging
 import traceback
 
 from config import *
-from disposition import Disposition
+from scraper_arguments import ScraperArguments
 from scrapers.rental_offer import RentalOffer
 from scrapers.scraper_base import ScraperBase
 from scrapers.scraper_bravis import ScraperBravis
@@ -16,17 +16,17 @@ from scrapers.scraper_ulov_domov import ScraperUlovDomov
 from scrapers.scraper_bezrealitky import ScraperBezrealitky
 
 
-def create_scrapers(dispositions: Disposition) -> list[ScraperBase]:
+def create_scrapers(scraper_arguments: ScraperArguments) -> list[ScraperBase]:
     return [
-        ScraperBravis(dispositions),
-        ScraperEuroBydleni(dispositions),
-        ScraperIdnesReality(dispositions),
-        ScraperRealcity(dispositions),
-        #ScraperRealingo(dispositions),
-        ScraperRemax(dispositions),
-        ScraperSreality(dispositions),
-        ScraperUlovDomov(dispositions),
-        ScraperBezrealitky(dispositions),
+        # ScraperBravis(scraper_arguments),
+        # ScraperEuroBydleni(scraper_arguments),
+        # ScraperIdnesReality(scraper_arguments),
+        # ScraperRealcity(scraper_arguments),
+        # ScraperRealingo(scraper_arguments),
+        # ScraperRemax(scraper_arguments),
+        # ScraperSreality(scraper_arguments),
+        # ScraperUlovDomov(scraper_arguments),
+        ScraperBezrealitky(scraper_arguments),
     ]
 
 

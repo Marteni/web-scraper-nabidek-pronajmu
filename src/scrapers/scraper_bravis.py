@@ -21,15 +21,15 @@ class ScraperBravis(ScraperBase):
     def build_response(self) -> requests.Response:
         url = self.base_url + "?"
 
-        if Disposition.FLAT_1KK in self.disposition or Disposition.FLAT_1 in self.disposition:
+        if Disposition.FLAT_1KK in self.dispositions or Disposition.FLAT_1 in self.dispositions:
             url += "typ-nemovitosti-byt+1=&"
-        if Disposition.FLAT_2KK in self.disposition or Disposition.FLAT_2 in self.disposition:
+        if Disposition.FLAT_2KK in self.dispositions or Disposition.FLAT_2 in self.dispositions:
             url += "typ-nemovitosti-byt+2=&"
-        if Disposition.FLAT_3KK in self.disposition or Disposition.FLAT_3 in self.disposition:
+        if Disposition.FLAT_3KK in self.dispositions or Disposition.FLAT_3 in self.dispositions:
             url += "typ-nemovitosti-byt+3=&"
-        if Disposition.FLAT_4KK in self.disposition or Disposition.FLAT_4 in self.disposition:
+        if Disposition.FLAT_4KK in self.dispositions or Disposition.FLAT_4 in self.dispositions:
             url += "typ-nemovitosti-byt+4=&"
-        if Disposition.FLAT_5_UP in self.disposition:
+        if Disposition.FLAT_5_UP in self.dispositions:
             url += "typ-nemovitosti-byt+5=&"
 
         url += "typ-nabidky=pronajem-bytu&lokalita=cele-brno&vybavenost=nezalezi&q=&action=search&s=1-20-order-0"

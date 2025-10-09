@@ -3,7 +3,11 @@ from typing import Any
 
 from requests import Response
 
+from config import key_to_parameter_map
 from disposition import Disposition
+from furnished import Furnished
+from scraper_arguments import ScraperArguments
+from scraper_parameters import ScraperParameters
 from scrapers.rental_offer import RentalOffer
 from utils import flatten
 
@@ -32,14 +36,37 @@ class ScraperBase():
 
     @property
     @abstractmethod
+    def parameter_to_key_map(self) -> dict[ScraperParameters, Any]:
+        pass
+
+    @property
+    @abstractmethod
     def disposition_mapping(self) -> dict[Disposition, Any]:
         pass
 
-    def __init__(self, disposition: Disposition) -> None:
-        self.disposition = disposition
+    @property
+    @abstractmethod
+    def furnished_states_mapping(self) -> dict[Furnished, Any]:
+        pass
+
+    def __init__(self, scraper_arguments: ScraperArguments) -> None:
+        self.scraper_arguments = scraper_arguments
 
     def get_dispositions_data(self) -> list:
-        return list(flatten([self.disposition_mapping[d] for d in self.disposition]))
+        return list(flatten([self.disposition_mapping[d] for d in self.scraper_arguments.dispositions]))
+
+    def get_furnished_data(self) -> list:
+        return list(flatten([self.furnished_states_mapping[d] for d in self.scraper_arguments.furnished_states]))
+    
+    def map_properties(self):
+        destination_dict = {}
+        
+        for parameter_key, parameter_value in self.scraper_arguments.get_defined_parameters():
+            parameter_as_enum = key_to_parameter_map[parameter_key]
+            if parameter_key in key_to_parameter_map and parameter_as_enum in self.parameter_to_key_map:
+                destination_dict[self.parameter_to_key_map[parameter_as_enum]] = parameter_value
+        
+        return destination_dict
 
     @abstractmethod
     def build_response() -> Response:

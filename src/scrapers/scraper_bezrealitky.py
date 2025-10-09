@@ -7,6 +7,9 @@ from abc import ABC as abstract
 from typing import ClassVar
 
 from disposition import Disposition
+from furnished import Furnished
+from scraper_arguments import ScraperArguments
+from scraper_parameters import ScraperParameters
 from scrapers.scraper_base import ScraperBase
 from scrapers.rental_offer import RentalOffer
 import requests
@@ -24,10 +27,21 @@ class ScraperBezrealitky(ScraperBase):
     OFFER_TYPE: ClassVar[str] = "PRONAJEM"
     ESTATE_TYPE: ClassVar[str] = "BYT"
     BRNO: ClassVar[str] = "R438171"
+    VEVERI: ClassVar[str] = "R433066"
 
     class Routes(abstract):
         GRAPHQL: ClassVar[str] = "graphql/"
         OFFERS: ClassVar[str] = "nemovitosti-byty-domy/"
+
+    parameter_to_key_map = {
+        ScraperParameters.DISPOSITIONS: "disposition",
+        ScraperParameters.MIN_RENT: "priceFrom",
+        ScraperParameters.MAX_RENT: "priceTo",
+        ScraperParameters.MIN_FLOOR_SPACE: "surfaceFrom",
+        ScraperParameters.MAX_FLOOR_SPACE: "surfaceTo",
+        ScraperParameters.FURNISHED_STATES: "equipped",
+        ScraperParameters.FLATMATE: "roommate"
+    }
 
     disposition_mapping = {
         Disposition.FLAT_1KK: "DISP_1_KK",
@@ -42,8 +56,14 @@ class ScraperBezrealitky(ScraperBase):
         Disposition.FLAT_OTHERS: None,
     }
 
-    def __init__(self, dispositions: Disposition):
-        super().__init__(dispositions)
+    furnished_states_mapping = {
+        Furnished.NOT: "NEVYBAVENY",
+        Furnished.PARTLY: "CASTECNE",
+        Furnished.FULLY: "VYBAVENY"
+    }
+
+    def __init__(self, scraper_arguments: ScraperArguments):
+        super().__init__(scraper_arguments)
         self._read_config()
         self._patch_config()
 
@@ -55,10 +75,24 @@ class ScraperBezrealitky(ScraperBase):
         match = {
             "estateType": self.ESTATE_TYPE,
             "offerType": self.OFFER_TYPE,
-            "disposition": self.get_dispositions_data(),
-            "regionOsmIds": [self.BRNO],
-        }
+            "regionOsmIds": [self.BRNO]
+        } | self.map_properties()
         self._config["variables"].update(match)
+    # offerType=PRONAJEM
+    # estateType=BYT
+    # disposition=DISP_3_1
+    # disposition=DISP_3_KK
+    # disposition=DISP_2_1
+    # priceFrom=10000
+    # priceTo=18000
+    # surfaceFrom=60
+    # surfaceTo=120
+    # regionOsmIds=R433066
+    # osm_value=Veveří%2C+Brno%2C+okres+Brno-město%2C+Jihomoravský+kraj%2C+Jihovýchod%2C+Česko
+    # roommate=false
+    # location=exact
+    # polygonBuffer=1000
+    # currency=CZK
 
     @staticmethod
     def _create_link_to_offer(item: dict) -> str:

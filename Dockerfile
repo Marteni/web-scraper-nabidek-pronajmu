@@ -1,12 +1,14 @@
-FROM python:3-alpine
+FROM python:3-slim
 
 WORKDIR /app
 VOLUME ["/data"]
 
-COPY requirements.txt requirements.txt
-RUN apk add --no-cache --virtual .build-deps gcc musl-dev && \
-    pip3 install -r requirements.txt && \
-    apk del .build-deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libzstd-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 ENV APP_ENV=docker
 
