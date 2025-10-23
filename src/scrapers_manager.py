@@ -18,14 +18,14 @@ from scrapers.scraper_bezrealitky import ScraperBezrealitky
 
 def create_scrapers(dispositions: Disposition) -> list[ScraperBase]:
     return [
-        ScraperBravis(dispositions),
-        ScraperEuroBydleni(dispositions),
-        ScraperIdnesReality(dispositions),
-        ScraperRealcity(dispositions),
-        #ScraperRealingo(dispositions),
-        ScraperRemax(dispositions),
-        ScraperSreality(dispositions),
-        ScraperUlovDomov(dispositions),
+        # ScraperBravis(dispositions),
+        # ScraperEuroBydleni(dispositions),
+        # ScraperIdnesReality(dispositions),
+        # ScraperRealcity(dispositions),
+        # #ScraperRealingo(dispositions),
+        # ScraperRemax(dispositions),
+        # ScraperSreality(dispositions),
+        # ScraperUlovDomov(dispositions),
         ScraperBezrealitky(dispositions),
     ]
 

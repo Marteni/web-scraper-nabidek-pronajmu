@@ -1,6 +1,7 @@
 """ Scraper for BezRealitky.cz
 author: Mark Barzali
 """
+import logging
 
 import json
 from abc import ABC as abstract
@@ -24,6 +25,8 @@ class ScraperBezrealitky(ScraperBase):
     OFFER_TYPE: ClassVar[str] = "PRONAJEM"
     ESTATE_TYPE: ClassVar[str] = "BYT"
     BRNO: ClassVar[str] = "R438171"
+    BRNO1: ClassVar[str] = "R442273"
+    VEVERI: ClassVar[str] = "R433066"
 
     class Routes(abstract):
         GRAPHQL: ClassVar[str] = "graphql/"
@@ -57,6 +60,14 @@ class ScraperBezrealitky(ScraperBase):
             "offerType": self.OFFER_TYPE,
             "disposition": self.get_dispositions_data(),
             "regionOsmIds": [self.BRNO],
+            # "osm_value": "Brno-m%C4%9Bsto%2C+Jihomoravsk%C3%BD+kraj%2C+Jihov%C3%BDchod%2C+%C4%8Cesko",
+            # "priceFrom": 10000,
+            # "priceTo": 20000,
+            # "surfaceFrom": 50,
+            # "surfaceTo": 120,
+            # "roommate": "false"
+            # "currency": "CZK",
+            # "equipped": ["VYBAVENY","CASTECNE"]
         }
         self._config["variables"].update(match)
 
@@ -65,6 +76,7 @@ class ScraperBezrealitky(ScraperBase):
         return f"{ScraperBezrealitky.base_url}/{ScraperBezrealitky.Routes.OFFERS}{item}"
 
     def build_response(self) -> requests.Response:
+        logging.info(f"URL: {ScraperBezrealitky.API}{ScraperBezrealitky.Routes.GRAPHQL}")
         return requests.post(
             url=f"{ScraperBezrealitky.API}{ScraperBezrealitky.Routes.GRAPHQL}",
             json=self._config

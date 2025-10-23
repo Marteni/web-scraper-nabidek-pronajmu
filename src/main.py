@@ -48,14 +48,16 @@ async def process_latest_offers():
     logging.info("Fetching offers")
 
     new_offers: list[RentalOffer] = []
+    total_offers: int = 0
     for offer in fetch_latest_offers(scrapers):
+        total_offers += 1
         if not storage.contains(offer):
             new_offers.append(offer)
 
     first_time = storage.first_time
     storage.save_offers(new_offers)
 
-    logging.info("Offers fetched (new: {})".format(len(new_offers)))
+    logging.info(f"Offers fetched (total: {total_offers}, new: {len(new_offers)})")
 
     if not first_time:
         def chunk_offers(offers, size):
